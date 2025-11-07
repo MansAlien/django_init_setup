@@ -1,9 +1,9 @@
 from django.contrib import admin
 
 
-class TimeStampedModelAdmin(admin.ModelAdmin):
+class BaseModelAdmin(admin.ModelAdmin):
     """
-    Custom model admin class to handle the 'TimeStampedModel'.
+    Custom model admin class to handle the 'BaseModel'.
     """
 
     readonly_fields = ["created_at", "updated_at"]
