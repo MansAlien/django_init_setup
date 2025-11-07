@@ -1,3 +1,6 @@
+# vscode
+.vscode
+
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -8,3 +11,12 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Django
+**/migrations/*
+!**/migrations/__init__.py
+db.sqlite3
+media
+
+# ruff
+.ruff_cache
