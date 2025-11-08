@@ -15,29 +15,6 @@ class DomainAdmin(admin.ModelAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ["id", "email", "is_active"]
     list_display_links = ["id", "email"]
-    search_fields = ["email"]
-    fieldsets = [
-        (
-            None,
-            {
-                "fields": [
-                    "email",
-                    "password",
-                ],
-            },
-        ),
-        (
-            "Administrative",
-            {
-                "fields": [
-                    "tenants",
-                    "last_login",
-                    "is_active",
-                    "is_verified",
-                ],
-            },
-        ),
-    ]
 
 
 admin.site.register(Tenant, TenantAdmin)
