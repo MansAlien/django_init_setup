@@ -1,18 +1,19 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django_tenants.models import TenantMixin, DomainMixin
+from tenant_users.tenants.models import TenantBase, UserProfile
 
-from config.models import TimeStampedModel
+from config.models import BaseModel
 
 
-class User(AbstractUser):
+class User(UserProfile):
     pass
 
 
-class Tenant(TenantMixin, TimeStampedModel):
+class Tenant(TenantBase, BaseModel):
     name = models.CharField(max_length=100)
 
 
-class Domain(DomainMixin, TimeStampedModel):
+class Domain(DomainMixin, BaseModel):
     pass
 
