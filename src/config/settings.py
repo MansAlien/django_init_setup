@@ -29,9 +29,15 @@ SHARED_APPS = [
     "django.contrib.staticfiles",
 
     "tenants.apps.TenantsConfig",
+
+    "tenant_users.permissions",
+    "tenant_users.tenants",
 ]
 
 TENANT_APPS = [
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "tenant_users.permissions",
 ]
 
 INSTALLED_APPS = list(SHARED_APPS) + [
@@ -40,6 +46,7 @@ INSTALLED_APPS = list(SHARED_APPS) + [
 
 MIDDLEWARE = [
     "django_tenants.middleware.main.TenantMainMiddleware",
+    "tenant_users.tenants.middleware.TenantAccessMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -136,3 +143,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "tenants.User"
 TENANT_MODEL = "tenants.Tenant"
 TENANT_DOMAIN_MODEL = "tenants.Domain"
+
+TENANT_USERS_DOMAIN = BASE_DOMAIN
+AUTHENTICATION_BACKENDS = [
+    "tenant_users.permissions.backend.UserBackend",
+]
